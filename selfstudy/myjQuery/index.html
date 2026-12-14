@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>myjQuery</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <style>
+        .highlight { background: yellow; font-weight: bold; }
+        #box { width: 120px; height: 120px; background: teal; }
+    </style>
+</head>
+<body>
+    <h1>jQuery พื้นฐาน</h1>
+
+    <h3>1. ซ่อน / แสดง</h3>
+    <button id="toggleBtn">ซ่อน/แสดง</button>
+    <div id="box"></div>
+
+    <h3>2. เปลี่ยน CSS class</h3>
+    <p id="text">ข้อความตัวอย่าง</p>
+    <button id="classBtn">ไฮไลต์</button>
+
+    <h3>3. เพิ่มรายการ</h3>
+    <input type="text" id="item" placeholder="พิมพ์รายการ">
+    <button id="addBtn">เพิ่ม</button>
+    <ul id="list"></ul>
+
+    <script>
+        // รอให้หน้าเว็บโหลดเสร็จก่อน
+        $(function () {
+            $("#toggleBtn").on("click", function () {
+                $("#box").slideToggle();
+            });
+
+            $("#classBtn").on("click", function () {
+                $("#text").toggleClass("highlight");
+            });
+
+            $("#addBtn").on("click", function () {
+                var value = $("#item").val().trim();
+                if (value !== "") {
+                    $("<li>").text(value).appendTo("#list");
+                    $("#item").val("");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
